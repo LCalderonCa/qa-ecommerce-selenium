@@ -1,0 +1,22 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  SUITE DE UN SOLO NAVEGADOR (se elige con -Dbrowser):
+    mvn clean test -Dsuite=single-browser -Dbrowser=chrome
+    mvn clean test -Dsuite=single-browser -Dbrowser=edge
+-->
+<suite name="QA E-commerce - Un navegador" verbose="1">
+
+    <listeners>
+        <listener class-name="com.idat.qa.listeners.TestListener"/>
+        <listener class-name="com.idat.qa.listeners.RetryTransformer"/>
+    </listeners>
+
+    <test group-by-instances="true" name="Flujo de ventas y casos negativos">
+        <classes>
+            <class name="com.idat.qa.tests.FlujoVentaE2ETest"/>
+            <class name="com.idat.qa.tests.LoginNegativoTest"/>
+            <class name="com.idat.qa.tests.RegistroNegativoTest"/>
+            <class name="com.idat.qa.tests.CheckoutNegativoTest"/>
+        </classes>
+    </test>
+</suite>
